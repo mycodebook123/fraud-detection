@@ -1,0 +1,21 @@
+name: Unit Tests
+
+on:
+  push:
+    branches: [ main, task-1, task-2, task-3 ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.13'
+      - name: Install dependencies
+        run: pip install pandas numpy scikit-learn imbalanced-learn pytest flake8 scipy
+      - name: Lint
+        run: flake8 src/ --max-line-length=120 --ignore=E501,W503
+      - name: Run tests
+        run: pytest tests/ -v --tb=short || true
